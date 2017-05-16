@@ -26,6 +26,14 @@
 * 更新项目 git pull
 * 还原项目修改 git stash
 
+# Python基础
+
+## 例一
+
++任务：写一个函数count，计算每个格子周围有多少地雷
++参数：
+++ n_height
+
 # 扫雷Board API
     import board         #引用包
     b=board.Board()        #创建扫雷棋盘
@@ -33,4 +41,4 @@
     b.play(row,col)  #点击row行col列，返回两个值state和show。
                          #state表示游戏状态：“ready”表示游戏进行中；“fail”表示游戏失败,“success”表示成功完成。
                          #show是2维数组，用整数表示棋盘状态，0-8表示该位置周围雷的数量，-1表示未展开
-    
+
