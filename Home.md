@@ -33,8 +33,26 @@
 + 任务：写一个函数count，计算每个格子周围有多少地雷
 + 参数：
     + n_height：棋盘的长
-+ n_width：棋盘的宽
-+ mines[i][j]：$(i,j)$位置上是否有地雷，1=存在，0=没有
+    + n_width：棋盘的宽
+    + mines[i][j]：表示位置(i,j)上是否有地雷，1 = 存在，0 = 没有
++ 返回：一个二维数组label
+
+```Python
+import numpy
+mask = [[-1, -1], [-1, 0], [-1, 1], [0,	 -1], 
+         [0,  1], [1, -1], [ 1,	0], [1,	 1]]
+def count(n_height, n_width, mines):
+	label = numpy.zeros((n_height, n_width))
+	for row in range(n_height):
+		for col in range(n_width):
+			for i in range(len(mask)):
+				nrow = row + mask[i][0]
+				ncol = col + mask[i][1]
+				if nrow in range(n_height):
+					if ncol in range(n_width):
+						label[row][col] += mines[nrow][ncol]
+	return label
+```
 
 # 扫雷Board API
     import board         #引用包
