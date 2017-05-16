@@ -74,6 +74,37 @@ def gen(n_height, n_width, n_mines):
 	mines = np.asarray(stat).reshape([n_height, n_width])
 	return mines
 ```
+## 例三
+
++ 任务：写一个函数play，将给定坐标的格子翻开，如果这个位置的周围没有地雷，则将周围的格子也连带翻开
++ 参数：
+    + row：给定位置的横坐标
+    + height：给定位置的纵坐标
++ 返回：一个二维数组mines，含义如例一
+
+```Python
+import Queue
+def play(row, col):
+	if mines[row][col] == 1:
+		return False
+	else:
+		queue = Queue.Queue()
+		queue.put([row, col])
+		show[row][col] = label[row][col]
+		while not queue.empty():
+			cur = queue.get()
+			row, col = cur[0], cur[1]
+			if label[row][col] == 0:
+				for i in range(len(mask)):
+					nrow, ncol = row + mask[i][0], col + mask[i][1]
+					if nrow in range(n_height) and ncol in range(n_width):
+						if show[nrow][ncol] == -1:
+							show[nrow][ncol] = label[nrow][ncol]
+							queue.put([nrow, ncol])
+		return True
+```
+
+
 
 
 # 扫雷Board API
