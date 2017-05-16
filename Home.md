@@ -53,6 +53,28 @@ def count(n_height, n_width, mines):
 						label[row][col] += mines[nrow][ncol]
 	return label
 ```
+## 例二
+
++ 任务：写一个函数gen，生成一个棋盘，其中地雷的位置随机
++ 参数：
+    + n_height：棋盘的长
+    + n_width：棋盘的宽
+    + n_mines：地雷的个数
++ 返回：一个二维数组mines，含义如例一
+
+```Python
+import numpy as np
+def gen(n_height, n_width, n_mines):
+	# 生成 n_mines 个 1, 其余为 0
+	stat = [1] * n_mines + [0] * (n_height*n_width-n_mines)
+	# 打乱
+	stat = np.random.permutation(stat)
+	# asarray: 接受任何可以变成数组的参数，返回一个ndarrays
+	# reshape: 将数组变成二维数组
+	mines = np.asarray(stat).reshape([n_height, n_width])
+	return mines
+```
+
 
 # 扫雷Board API
     import board         #引用包
