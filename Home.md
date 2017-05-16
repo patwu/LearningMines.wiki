@@ -80,7 +80,7 @@ def gen(n_height, n_width, n_mines):
 + 参数：
     + row：给定位置的横坐标
     + height：给定位置的纵坐标
-+ 返回：一个二维数组mines，含义如例一
++ 返回：一个布尔值，False表示这个位置是类，True表示这个位置不是雷
 
 ```Python
 import Queue
