@@ -1,8 +1,36 @@
-Welcome to the LearningMines wiki!
+欢迎来到ai扫雷课程
 
-Vim基础：
+# 开发工具基础
+
+## Vim：
 
 ![Vim命令速记](http://www.cr173.com/up/2012-4/2012040910354071972.jpg?_=2816802)
+快捷键
++ 编辑模式切换 i
++ 撤销操作    u
++ 选择       v
++ 拷贝       y
++ 粘贴       p
 
-Git基础：
+操作命令
++ 保存       :w 
++ 退出       :q
++ 保存退出    :wq
++ 不保存退出  :q!
 
+
+
+## Git基础：
+
+* 克隆项目 git clone [网址] 
+* 更新项目 git pull
+* 还原项目修改 git stash
+
+# 扫雷Board API
+    import board         #引用包
+    board.Board()        #创建扫雷棋盘
+    board.print_board()  #打印扫雷棋盘
+    board.play(row,col)  #点击row行col列，返回两个值state和show。
+                         #state表示游戏状态：“ready”表示游戏进行中；“fail”表示游戏失败,“success”表示成功完成。
+                         #show是2维数组，用整数表示棋盘状态，0-8表示该位置周围雷的数量，-1表示未展开
+    
