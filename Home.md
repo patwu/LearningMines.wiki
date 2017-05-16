@@ -32,7 +32,9 @@
 
 + 任务：写一个函数count，计算每个格子周围有多少地雷
 + 参数：
-++ n_height
++ n_height：棋盘的长
++ n_width：棋盘的宽
++ mines[i][j]：$(i,j)$位置上是否有地雷，1=存在，0=没有
 
 # 扫雷Board API
     import board         #引用包
