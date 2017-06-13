@@ -114,6 +114,7 @@ def play(row, col):
     b.play(row,col)  #点击row行col列，返回两个值state和show。
                          #state表示游戏状态：“ready”表示游戏进行中；“fail”表示游戏失败,“success”表示成功完成。
                          #show是2维数组，用整数表示棋盘状态，0-8表示该位置周围雷的数量，-1表示未展开
+    b.get_array()    #获取盘面状态，state
 
 # 神经网络API
     import mlp                               #引用包
@@ -121,3 +122,4 @@ def play(row, col):
     mlp=mlp.MLP(n_input=2,n_output=2) #创建一个神经网络，有2个输入，输出的决策有2种
     pred,loss=mlp.train(x,y) #将一组数据[x,y]进行训练，返回两个值分别是网络的预测值和训练的误差
     pred,prob=mlp.predict(x) #将待计算的x送入网络，得到网络给出的决策以及决策的概率分布
+    mlp=mlp.MLP(n_input=10*8,n_output=2,n_hidden=64) #创建一个较大的神经网络，有80个输入，2个输出，
